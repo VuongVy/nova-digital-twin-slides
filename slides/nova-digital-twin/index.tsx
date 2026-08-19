@@ -18,6 +18,7 @@ import frame018 from './assets/frame_018.jpg';
 import frame019 from './assets/frame_019.jpg';
 import novaFilter from './assets/nova_filter.jpg';
 import novaWalkthrough from './assets/nova_walkthrough.jpg';
+import hatang from './assets/HaTang.png';
 import logoNova from './assets/logo-nova.svg';
 
 // ─── NOVALAND BRAND DESIGN SYSTEM ───
@@ -86,24 +87,6 @@ const Brand: React.FC<{ label: string }> = ({ label }) => (
   </div>
 );
 
-// Flexible image that stretches to fill its container
-const FlexImg: React.FC<{ src: string; alt: string; radius?: number }> = ({ src, alt, radius = 12 }) => (
-  <div
-    style={{
-      flex: 1,
-      minHeight: 0,
-      borderRadius: radius,
-      overflow: 'hidden',
-      border: `1px solid ${c.outline}`,
-      boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
-      background: c.surface,
-      lineHeight: 0,
-    }}
-  >
-    <img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-  </div>
-);
-
 const Card: React.FC<{ title: string; desc: string; accent?: string }> = ({ title, desc, accent = c.novaBlueBright }) => (
   <div
     style={{
@@ -127,7 +110,35 @@ const PageNum: React.FC<{ n: number; total: number }> = ({ n, total }) => (
   </span>
 );
 
-const TOTAL = 6;
+const TOTAL = 18;
+
+// ─── GALLERY SLIDE (Full-screen single image) ───
+const GallerySlide: React.FC<{
+  src: string;
+  alt: string;
+  featureLabel: string;
+  pageNum: number;
+  objectFit?: 'cover' | 'contain';
+}> = ({ src, alt, featureLabel, pageNum, objectFit = 'contain' }) => (
+  <div style={{ ...page, padding: '28px 52px' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+      <Brand label={featureLabel} />
+      <PageNum n={pageNum} total={TOTAL} />
+    </div>
+
+    <div
+      style={{
+        flex: 1,
+        minHeight: 0,
+        overflow: 'hidden',
+        lineHeight: 0,
+        background: c.surface,
+      }}
+    >
+      <img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit, display: 'block' }} />
+    </div>
+  </div>
+);
 
 // ═══════════════════════════════════════════════
 // SLIDE 1 — BÌA
@@ -194,26 +205,33 @@ const CoverSlide: Page = () => (
 );
 
 // ═══════════════════════════════════════════════
-// SLIDE 2 — ĐIỀU HƯỚNG SA BÀN 3D
+// SLIDE 2 — TÍNH NĂNG 01: ĐIỀU HƯỚNG SA BÀN 3D (Intro)
 // ═══════════════════════════════════════════════
-const MasterplanSlide: Page = () => (
+const MasterplanIntro: Page = () => (
   <div style={{ ...page, padding: '28px 52px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
       <Brand label="Tính năng 01" />
-      <PageNum n={1} total={TOTAL} />
+      <PageNum n={2} total={TOTAL} />
     </div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 0.5fr', gap: 32, flex: 1, minHeight: 0 }}>
-      {/* Hình — chiếm 75% */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-        <FlexImg src={frame006} alt="Sa bàn toàn cảnh ven biển" />
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, height: '38%' }}>
-          <FlexImg src={frame009} alt="Điều hướng phân khu" radius={10} />
-          <FlexImg src={frame005} alt="Nhãn từng tòa" radius={10} />
-        </div>
+      {/* Hình hero — 1 ảnh full */}
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: `1px solid ${c.outline}`,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          background: c.surface,
+          lineHeight: 0,
+        }}
+      >
+        <img src={frame006} alt="Sa bàn toàn cảnh ven biển" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
 
-      {/* Nội dung — gọn lại */}
+      {/* Nội dung */}
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
         <h2 style={{ fontSize: 34, fontWeight: 700, margin: 0, lineHeight: 1.15, fontFamily: 'var(--osd-font-display)' }}>
           Điều Hướng
@@ -231,14 +249,34 @@ const MasterplanSlide: Page = () => (
   </div>
 );
 
+// SLIDE 3 — F01 Gallery: Hạ tầng giao thông
+const MasterplanGallery1: Page = () => (
+  <GallerySlide
+    src={hatang}
+    alt="Hạ tầng giao thông"
+    featureLabel="Tính năng 01"
+    pageNum={3}
+  />
+);
+
+// SLIDE 4 — F01 Gallery: Nhãn từng tòa
+const MasterplanGallery2: Page = () => (
+  <GallerySlide
+    src={frame005}
+    alt="Nhãn từng tòa"
+    featureLabel="Tính năng 01"
+    pageNum={4}
+  />
+);
+
 // ═══════════════════════════════════════════════
-// SLIDE 3 — QUẢN LÝ LỚP & TIỆN ÍCH
+// SLIDE 5 — TÍNH NĂNG 02: QUẢN LÝ LỚP & TIỆN ÍCH (Intro)
 // ═══════════════════════════════════════════════
-const LayerSlide: Page = () => (
+const LayerIntro: Page = () => (
   <div style={{ ...page, padding: '28px 52px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
       <Brand label="Tính năng 02" />
-      <PageNum n={2} total={TOTAL} />
+      <PageNum n={5} total={TOTAL} />
     </div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '0.5fr 1.5fr', gap: 32, flex: 1, minHeight: 0 }}>
@@ -247,7 +285,7 @@ const LayerSlide: Page = () => (
         <h2 style={{ fontSize: 34, fontWeight: 700, margin: 0, lineHeight: 1.15, fontFamily: 'var(--osd-font-display)' }}>
           Quản Lý Lớp
           <br />
-          <span style={{ color: c.novaBlueBright }}>& Tiện Ích Xung Quanh</span>
+          <span style={{ color: c.novaBlueBright }}>&amp; Tiện Ích Xung Quanh</span>
         </h2>
         <p style={{ fontSize: 16, color: c.textMuted, lineHeight: 1.5, margin: 0 }}>
           Bật/tắt lớp hạ tầng, trường học, bệnh viện, trung tâm thương mại.
@@ -269,44 +307,66 @@ const LayerSlide: Page = () => (
         <Card title="Bán kính di chuyển" desc="Hiển thị vùng 5-10-15 phút đến sân bay, metro, trường quốc tế, bệnh viện." accent={c.novaGreen} />
       </div>
 
-      {/* Hình — 75% */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-        <FlexImg src={frame008} alt="Tuyến giao thông + tiện ích" />
-        <div style={{ height: '35%' }}>
-          <FlexImg src={frame009} alt="Điều hướng phân khu với nhãn dự án" radius={10} />
-        </div>
+      {/* Hình hero — 1 ảnh full */}
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: `1px solid ${c.outline}`,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          background: c.surface,
+          lineHeight: 0,
+        }}
+      >
+        <img src={frame008} alt="Tuyến giao thông + tiện ích" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
     </div>
   </div>
 );
 
+// SLIDE 6 — F02 Gallery: Phân khu với nhãn dự án
+const LayerGallery1: Page = () => (
+  <GallerySlide
+    src={frame009}
+    alt="Điều hướng phân khu với nhãn dự án"
+    featureLabel="Tính năng 02"
+    pageNum={6}
+  />
+);
+
 // ═══════════════════════════════════════════════
-// SLIDE 4 — LỌC CĂN HỘ & GIỎ HÀNG
+// SLIDE 7 — TÍNH NĂNG 03: LỌC CĂN HỘ & GIỎ HÀNG (Intro)
 // ═══════════════════════════════════════════════
-const FilterSlide: Page = () => (
+const FilterIntro: Page = () => (
   <div style={{ ...page, padding: '28px 52px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
       <Brand label="Tính năng 03" />
-      <PageNum n={3} total={TOTAL} />
+      <PageNum n={7} total={TOTAL} />
     </div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 0.5fr', gap: 32, flex: 1, minHeight: 0 }}>
-      {/* Hình — 75% */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, flex: 1, minHeight: 0 }}>
-          <FlexImg src={novaFilter} alt="Bộ lọc mặt bằng Novaland" />
-          <FlexImg src={frame011} alt="Lọc căn hộ + chọn tầng" />
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, height: '35%' }}>
-          <FlexImg src={frame012} alt="Popup chi tiết căn 421" radius={10} />
-          <FlexImg src={frame013} alt="So sánh 2 căn hộ" radius={10} />
-        </div>
+      {/* Hình hero — 1 ảnh full */}
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: `1px solid ${c.outline}`,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          background: c.surface,
+          lineHeight: 0,
+        }}
+      >
+        <img src={novaFilter} alt="Bộ lọc mặt bằng Novaland" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
 
       {/* Nội dung */}
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
         <h2 style={{ fontSize: 34, fontWeight: 700, margin: 0, lineHeight: 1.15, fontFamily: 'var(--osd-font-display)' }}>
-          Lọc Căn Hộ &
+          Lọc Căn Hộ &amp;
           <br />
           <span style={{ color: c.novaGreen }}>Đồng Bộ Giỏ Hàng</span>
         </h2>
@@ -331,14 +391,54 @@ const FilterSlide: Page = () => (
   </div>
 );
 
+// SLIDE 8 — F03 Gallery: Lọc căn hộ + chọn tầng
+const FilterGallery1: Page = () => (
+  <GallerySlide
+    src={frame011}
+    alt="Lọc căn hộ + chọn tầng"
+    featureLabel="Tính năng 03"
+    pageNum={8}
+  />
+);
+
+// SLIDE 9 — F03 Gallery: Popup chi tiết căn 421
+const FilterGallery2: Page = () => (
+  <GallerySlide
+    src={frame012}
+    alt="Popup chi tiết căn 421"
+    featureLabel="Tính năng 03"
+    pageNum={9}
+  />
+);
+
+// SLIDE 10 — F03 Gallery: So sánh 2 căn hộ
+const FilterGallery3: Page = () => (
+  <GallerySlide
+    src={frame013}
+    alt="So sánh 2 căn hộ"
+    featureLabel="Tính năng 03"
+    pageNum={10}
+  />
+);
+
+// SLIDE 11 — F03 Gallery: Lớp phủ phân lô
+const FilterGallery4: Page = () => (
+  <GallerySlide
+    src={frame014}
+    alt="Lớp phủ phân lô theo màu"
+    featureLabel="Tính năng 03"
+    pageNum={11}
+  />
+);
+
 // ═══════════════════════════════════════════════
-// SLIDE 5 — MÔ PHỎNG HƯỚNG NẮNG
+// SLIDE 12 — TÍNH NĂNG 04: MÔ PHỎNG HƯỚNG NẮNG (Intro)
 // ═══════════════════════════════════════════════
-const SunlightSlide: Page = () => (
+const SunlightIntro: Page = () => (
   <div style={{ ...page, padding: '28px 52px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
       <Brand label="Tính năng 04" />
-      <PageNum n={4} total={TOTAL} />
+      <PageNum n={12} total={TOTAL} />
     </div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '0.5fr 1.5fr', gap: 32, flex: 1, minHeight: 0 }}>
@@ -363,59 +463,80 @@ const SunlightSlide: Page = () => (
         <Card title="Hiệu ứng thời tiết" desc="Chuyển đổi ngày nắng, hoàng hôn, ban đêm — trải nghiệm cinematic khi tư vấn." accent={c.novaGreenLight} />
       </div>
 
-      {/* Hình — 75%, 3 ảnh so sánh */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-        <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
-          <FlexImg src={frame017} alt="Toàn cảnh ban ngày" />
-          <div style={{ position: 'absolute', bottom: 12, left: 12, padding: '5px 12px', borderRadius: 6, background: 'rgba(10,15,26,0.85)', backdropFilter: 'blur(10px)', border: `1px solid ${c.outline}`, fontSize: 14, fontWeight: 600, color: c.text }}>
-            Ban ngày
-          </div>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, height: '38%' }}>
-          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
-            <FlexImg src={frame018} alt="Buổi chiều 19:00" radius={10} />
-            <div style={{ position: 'absolute', bottom: 8, left: 8, padding: '3px 10px', borderRadius: 6, background: 'rgba(10,15,26,0.85)', fontSize: 13, fontWeight: 600, color: c.novaGold }}>
-              19:00
-            </div>
-          </div>
-          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
-            <FlexImg src={frame019} alt="Hoàng hôn" radius={10} />
-            <div style={{ position: 'absolute', bottom: 8, left: 8, padding: '3px 10px', borderRadius: 6, background: 'rgba(10,15,26,0.85)', fontSize: 13, fontWeight: 600, color: c.novaGold }}>
-              Hoàng hôn
-            </div>
-          </div>
-        </div>
+      {/* Hình hero — 1 ảnh full */}
+      <div
+        style={{
+          position: 'relative',
+          flex: 1,
+          minHeight: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: `1px solid ${c.outline}`,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          background: c.surface,
+          lineHeight: 0,
+        }}
+      >
+        <img src={frame017} alt="Toàn cảnh ban ngày" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
     </div>
   </div>
 );
 
+// SLIDE 13 — F04 Gallery: Buổi chiều 19:00
+const SunlightGallery1: Page = () => (
+  <GallerySlide
+    src={frame018}
+    alt="Buổi chiều 19:00"
+    featureLabel="Tính năng 04"
+    pageNum={13}
+  />
+);
+
+// SLIDE 14 — F04 Gallery: Hoàng hôn
+const SunlightGallery2: Page = () => (
+  <GallerySlide
+    src={frame019}
+    alt="Hoàng hôn"
+    featureLabel="Tính năng 04"
+    pageNum={14}
+  />
+);
+
 // ═══════════════════════════════════════════════
-// SLIDE 6 — THAM QUAN ẢO & BÓC MÁI TIỆN ÍCH
+// SLIDE 15 — TÍNH NĂNG 05: THAM QUAN ẢO & BÓC MÁI (Intro)
 // ═══════════════════════════════════════════════
-const WalkthroughSlide: Page = () => (
+const WalkthroughIntro: Page = () => (
   <div style={{ ...page, padding: '28px 52px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
       <Brand label="Tính năng 05" />
-      <PageNum n={5} total={TOTAL} />
+      <PageNum n={15} total={TOTAL} />
     </div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 0.5fr', gap: 32, flex: 1, minHeight: 0 }}>
-      {/* Hình — 75% */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-        <div style={{ flex: 1, minHeight: 0, borderRadius: 12, overflow: 'hidden', border: `1px solid ${c.outline}`, boxShadow: '0 12px 40px rgba(0,0,0,0.5)', background: c.surface, lineHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <img src={novaWalkthrough} alt="Tham quan ảo Novaland" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, height: '35%' }}>
-          <FlexImg src={frame003} alt="Bóc mái tiện ích rooftop" radius={10} />
-          <FlexImg src={frame004} alt="Mặt cắt tầng 21" radius={10} />
-        </div>
+      {/* Hình hero — 1 ảnh full */}
+      <div
+        style={{
+          flex: 1,
+          minHeight: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: `1px solid ${c.outline}`,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          background: c.surface,
+          lineHeight: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <img src={novaWalkthrough} alt="Tham quan ảo Novaland" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
       </div>
 
       {/* Nội dung */}
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
         <h2 style={{ fontSize: 34, fontWeight: 700, margin: 0, lineHeight: 1.15, fontFamily: 'var(--osd-font-display)' }}>
-          Tham Quan Ảo &
+          Tham Quan Ảo &amp;
           <br />
           <span style={{ color: c.novaBlueBright }}>Bóc Mái Tiện Ích</span>
         </h2>
@@ -430,37 +551,97 @@ const WalkthroughSlide: Page = () => (
   </div>
 );
 
+// SLIDE 16 — F05 Gallery: Bóc mái tiện ích rooftop
+const WalkthroughGallery1: Page = () => (
+  <GallerySlide
+    src={frame003}
+    alt="Bóc mái tiện ích rooftop"
+    featureLabel="Tính năng 05"
+    pageNum={16}
+  />
+);
+
+// SLIDE 17 — F05 Gallery: Mặt cắt tầng 21
+const WalkthroughGallery2: Page = () => (
+  <GallerySlide
+    src={frame004}
+    alt="Mặt cắt tầng 21"
+    featureLabel="Tính năng 05"
+    pageNum={17}
+  />
+);
+
 // ═══════════════════════════════════════════════
-// SLIDE 7 — LỚP PHỦ TÌNH TRẠNG & PHÂN LÔ
+// SLIDE 18 — TÍNH NĂNG 06: NHÀ MẪU ẢO (Coming Soon)
 // ═══════════════════════════════════════════════
-const OverlaySlide: Page = () => (
+const NhaMauIntro: Page = () => (
   <div style={{ ...page, padding: '28px 52px' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
       <Brand label="Tính năng 06" />
-      <PageNum n={6} total={TOTAL} />
+      <PageNum n={18} total={TOTAL} />
     </div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '0.5fr 1.5fr', gap: 32, flex: 1, minHeight: 0 }}>
       {/* Nội dung */}
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
         <h2 style={{ fontSize: 34, fontWeight: 700, margin: 0, lineHeight: 1.15, fontFamily: 'var(--osd-font-display)' }}>
-          Lớp Phủ
+          Nhà Mẫu
           <br />
-          <span style={{ color: c.novaGold }}>Tình Trạng Bán Hàng</span>
+          <span style={{ color: c.novaGold }}>Ảo Tương Tác</span>
         </h2>
         <p style={{ fontSize: 16, color: c.textMuted, lineHeight: 1.5, margin: 0 }}>
-          Phủ màu lên từng lô / căn hộ theo tình trạng — nhìn vào là biết ngay còn hay hết.
+          Bước vào nhà mẫu 3D ngay trên sa bàn — khách hàng trải nghiệm không gian sống thực tế
+          mà không cần xây dựng nhà mẫu vật lý.
         </p>
-        <Card title="Bật / tắt lớp phủ" desc="Chuyển giữa chế độ render đẹp và chế độ xem dữ liệu bán hàng." accent={c.novaGold} />
-        <Card title="Popup chi tiết lô đất" desc="Nhấn vào lô bất kỳ: diện tích, loại lô, mặt bằng, ảnh panorama." accent={c.novaGreen} />
-        <Card title="Đồng bộ CRM real-time" desc="Trạng thái còn trống / đã giữ / đã bán cập nhật liên tục — không bán trùng." accent={c.novaBlueBright} />
+        <Card title="Tham quan nội thất 3D" desc="Di chuyển tự do trong căn hộ: phòng khách, bếp, phòng ngủ — render chất lượng cinematic." accent={c.novaGold} />
+        <Card title="Tuỳ chỉnh nội thất" desc="Thay đổi vật liệu, màu sơn, nội thất — giúp khách hình dung không gian theo ý thích." accent={c.novaGreen} />
+        <Card title="Nhiều loại căn hộ" desc="Hỗ trợ nhiều layout: 1PN, 2PN, 3PN, Penthouse — chuyển đổi nhanh khi tư vấn." accent={c.novaBlueBright} />
       </div>
 
-      {/* Hình — 75% */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-        <FlexImg src={frame014} alt="Lớp phủ phân lô theo màu" />
-        <div style={{ height: '35%' }}>
-          <FlexImg src={frame010} alt="Cận cảnh căn hộ được highlight" radius={10} />
+      {/* Hình hero — Coming Soon placeholder */}
+      <div
+        style={{
+          position: 'relative',
+          flex: 1,
+          minHeight: 0,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: `1px solid ${c.outline}`,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          background: c.surface,
+          lineHeight: 0,
+        }}
+      >
+        <img src={frame010} alt="Nhà mẫu ảo" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(0.4) blur(2px)' }} />
+        {/* Coming Soon overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 16,
+          }}
+        >
+          <div
+            style={{
+              padding: '12px 32px',
+              borderRadius: 12,
+              background: 'rgba(10,15,26,0.7)',
+              backdropFilter: 'blur(20px)',
+              border: `2px solid ${c.novaGold}`,
+              boxShadow: `0 0 40px rgba(200,169,81,0.2)`,
+            }}
+          >
+            <span style={{ fontSize: 28, fontWeight: 800, color: c.novaGold, fontFamily: 'var(--osd-font-display)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              Sắp Ra Mắt
+            </span>
+          </div>
+          <span style={{ fontSize: 16, color: c.textMuted, fontWeight: 500 }}>
+            Đang phát triển — cập nhật trong phiên bản tiếp theo
+          </span>
         </div>
       </div>
     </div>
@@ -474,10 +655,27 @@ export const meta: SlideMeta = {
 
 export default [
   CoverSlide,
-  MasterplanSlide,
-  LayerSlide,
-  FilterSlide,
-  SunlightSlide,
-  WalkthroughSlide,
-  OverlaySlide,
+  // Feature 01: Điều hướng Sa Bàn 3D
+  MasterplanIntro,
+  MasterplanGallery1,
+  MasterplanGallery2,
+  // Feature 02: Quản Lý Lớp & Tiện Ích
+  LayerIntro,
+  LayerGallery1,
+  // Feature 03: Lọc Căn Hộ & Giỏ Hàng
+  FilterIntro,
+  FilterGallery1,
+  FilterGallery2,
+  FilterGallery3,
+  FilterGallery4,
+  // Feature 04: Mô Phỏng Hướng Nắng
+  SunlightIntro,
+  SunlightGallery1,
+  SunlightGallery2,
+  // Feature 05: Tham Quan Ảo & Bóc Mái
+  WalkthroughIntro,
+  WalkthroughGallery1,
+  WalkthroughGallery2,
+  // Feature 06: Nhà Mẫu Ảo (Coming Soon)
+  NhaMauIntro,
 ] satisfies Page[];
